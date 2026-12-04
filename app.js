@@ -48,7 +48,7 @@ function visit(){modal(t('کافه نکسو','Visit Nexo'),`<img class="poster" 
 function home(){
  main.innerHTML=`<section class="hero" dir="ltr"><div class="photos">${[5,4,8].map((v,j)=>`<img class="${j===slide?'visible':''}" src="media/${v}.jpg" alt="">`).join('')}</div><div class="heroText"><small>NEXO CONNECTION</small><h1>${t('<span dir="rtl">اینجا قصه‌ها<br>شروع می‌شن.</span>','Where stories<br><em>start.</em>')}</h1>${btn('browse()',t('دیدن منو','Explore menu')+ic('ArrowUpRight'),'white')}</div>${btn('visit()',statusText(),'hours')}<div class="dots">${[0,1,2].map(j=>btn('changeSlide('+j+')','',slide===j?'current':'',t('عکس ','Photo ')+num(j+1))).join('')}</div></section>
  <div class="bar section"><h2>${t('انتخاب نکسو','Nexo picks')}</h2>${btn('browse()',t('همه منو','Full menu')+ic(t('ChevronLeft','ChevronRight')),'link')}</div>
- <div class="picks">${[14,46,2].map((i,j)=>`<button onclick="detail(${i})"><img src="media/${[5,4,3][j]}.jpg" alt=""><div class="bar"><div><strong>${nameOf(i)}</strong><small>${price(i)}</small></div><span class="round">${ic('Plus')}</span></div></button>`).join('')}</div>
+ <div class="picks">${[46,2,14].map((i,j)=>`<button onclick="detail(${i})"><img src="media/${[4,3,5][j]}.jpg" alt=""><div class="bar"><div><strong>${nameOf(i)}</strong><small>${price(i)}</small></div><span class="round">${ic('Plus')}</span></div></button>`).join('')}</div>
  <h2 class="section">${t('لحظه‌های نکسو','At Nexo')}</h2><div class="films">${[8,7].map((v,j)=>btn('film('+v+')',`<img src="media/${v}.jpg" alt=""><span>${ic('Play')} ${j?t('گرانولا','Granola'):t('کنار هم','Together')}</span>`)).join('')}</div>
  ${btn('visit()',ic('MapPin')+t('آدرس و ساعت کاری','Location & hours')+ic('ArrowUpRight'),'row') }`
  let start;$('.hero').ontouchstart=e=>start=e.touches[0].clientX
@@ -68,7 +68,7 @@ function filter(reset){
  let html=''
  for(let g=1;g<=8;g++){
  let rows=items.map((r,i)=>group(i)===g&&(!category||category===g||category===9&&d.fav.includes(i))&&norm(r[0]+' '+r[3]).includes(norm(q.trim()))?`<button class="row" onclick="detail(${i})"><div><strong>${nameOf(i)} ${d.fav.includes(i)?'♥':''}</strong><small>${d.en?r[0]:r[3]}</small></div><span class="cost">${price(i)}</span><span class="round">${ic('Plus')}</span></button>`:'').join('')
- if(rows)html+=`<h2>${cats()[g]}</h2><div class="panel">${rows}</div>`
+ if(rows)html+=`<h2>${ic(['','Coffee','CupSoda','Coffee','Coffee','CupSoda','CupSoda','CupSoda','Sandwich'][g])}${cats()[g]}</h2><div class="panel">${rows}</div>`
  }
  $('#results').innerHTML=html||`<p>${t('موردی پیدا نشد','No matches')}</p>${btn('browse()',t('نمایش همه','Show all'),'primary')}`
  if(reset)scrollTo(0,0)
@@ -92,7 +92,7 @@ function detail(i){
  let desc=t(items[i][1],english[i])
  modal(nameOf(i),`<div class="bar"><small>${cats()[group(i)]}</small>${btn('like('+i+',this)',ic('Heart'),'round '+(d.fav.includes(i)?'liked':''),t('محبوب‌ها','Favorite'))}</div>
  ${desc&&!sets.length?'<p>'+esc(desc)+'</p>':''}
- ${sets.map(([title,options,extra],k)=>`<label class="field">${title}<select onchange="draft.opts[${k}]=+this.value;updatePrice()">${options.map((v,j)=>`<option value="${j}">${v}${j&&extra?' (+ '+money(extra)+')':''}</option>`).join('')}</select></label>`).join('')}
+ ${sets.map(([title,options,extra],k)=>`<fieldset><legend>${title}</legend><div class="options">${options.map((v,j)=>`<label><input type="radio" name="opt${k}" value="${j}" ${j?'':'checked'} onchange="draft.opts[${k}]=+this.value;updatePrice()"><span>${v}${j&&extra?'<small><bdi>+'+money(extra)+'</bdi></small>':''}</span></label>`).join('')}</div></fieldset>`).join('')}
  ${btn('add()',t('افزودن به سفارش','Add to order')+' · <span id="unit"></span>','primary')}`)
  updatePrice()
 }
@@ -134,7 +134,7 @@ const me=()=>d.name||t('مهمان نکسو','Nexo guest')
 const entry=(act,k,s)=>btn(act,ic(k)+`<div>${s}</div>`+ic(t('ChevronLeft','ChevronRight')),'row')
 function profile(){
  main.innerHTML=`<div class="bar"><h1>${esc(me())}</h1>${round('editName()','Pencil',t('ویرایش','Edit'))}</div>
- <div class="club"><div class="bar"><img src="media/mark.svg" width="52" alt="Nexo"><small>${t('باشگاه نکسو · نمونه','Nexo club · demo')}</small></div><div class="stamps">${Array.from({length:6},(_,j)=>`<span class="${j<(d.orders.length%6)?'earned':''}">${ic('Coffee')}</span>`).join('')}</div>${t('هر سفارش آزمایشی یک مهر','One stamp per demo order')} · ${num(Math.floor(d.orders.length/6))} ${t('کارت کامل','completed cards')}</div>
+ <div class="club"><div class="bar"><img src="media/mark.svg" width="52" alt="Nexo"><small>${t('باشگاه نکسو · نمونه','Nexo club · demo')}</small></div><div class="stamps">${Array.from({length:6},(_,j)=>`<span class="${j<(d.orders.length%6)?'earned':''}">${j<(d.orders.length%6)?ic('Check'):num(j+1)}</span>`).join('')}</div>${t('هر سفارش آزمایشی یک مهر','One stamp per demo order')} · ${num(Math.floor(d.orders.length/6))} ${t('کارت کامل','completed cards')}</div>
  <div class="panel">${entry('browse(9)','Heart',cats()[9]+' · '+num(d.fav.length))}${entry("go('crm')",'UsersRound',t('مدیریت مشتریان · دمو','Customer CRM · demo'))}${entry('installHelp()','Download',t('نصب وب‌اپ','Install app'))}</div>${historyList()}<p class="muted">${demo()}</p>`
 }
 function editName(){modal(t('نام نمایشی','Display name'),`<input id="nickname" maxlength="32" value="${esc(d.name)}" placeholder="${t('نام مستعار','Nickname')}">${btn("d.name=$('#nickname').value.trim();save();render()",t('ذخیره','Save'),'primary')}`)}
@@ -151,6 +151,8 @@ function customer(j){
  const [who,n,total]=people()[j]
  modal(esc(who),`<p>${num(n)} ${t('سفارش','orders')} · ${money(total)}</p><label class="field">${t('یادداشت محلی','Device note')}<textarea id="memo" maxlength="240">${esc(d.memo[j]||'')}</textarea></label>${btn("d.memo["+j+"]=$('#memo').value;save();sheet.close()",t('ذخیره','Save'),'primary')}${j?'':historyList()}`)
 }
+const splash=$('#splash')
+splash.addEventListener('animationend',e=>{if(e.target===splash)splash.remove()})
 addEventListener('hashchange',render)
 render()
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js')
